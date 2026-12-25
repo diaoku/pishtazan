@@ -354,6 +354,15 @@ body{font-family:'Lahzeh',sans-serif;background:#F2F4F4;color:var(--ink);}
 .st.s12 .ph{top:1130px;height:340px;}
 .st.s12 .foot{top:1514px;}
 
+/* ---------- Reel cover: post design at y 240..1680, background runs on to the full 1920 ---------- */
+.cv.rl{height:1920px;}
+.rl > .cv{top:240px;left:0;background:none;overflow:visible;}
+.rl > .cv > .pat,.rl > .cv > .grain,.rl.s6 > .cv > .ph,.rl.s6 > .cv > .shade,.rl.s10 > .cv > .ph,.rl.s10 > .cv > .shade{top:-240px;bottom:-240px;}
+.rl.s2 > .cv > .strip{bottom:-240px;} .rl.s6 > .cv > .frame{top:54px;bottom:54px;}
+.rl.s4 > .cv > .ph,.rl.s4 > .cv > .fade{top:-240px;height:1220px;}
+.rl.s4 > .cv > .fade{background:linear-gradient(180deg,rgba(5,71,75,.75) 0,rgba(5,71,75,.6) 260px,rgba(7,94,99,0) 460px,rgba(7,94,99,0) 730px,var(--teal-dark) 1190px);}
+.rl.s6 > .cv > .shade{background:linear-gradient(180deg,rgba(5,71,75,.85) 0,rgba(5,71,75,.75) 280px,rgba(7,94,99,0) 557px,rgba(7,94,99,0) 816px,rgba(7,94,99,.9) 1190px,var(--teal-deep) 1680px);}
+.rl.s10 > .cv > .shade{background:linear-gradient(180deg,rgba(5,71,75,.5) 0,rgba(5,71,75,.35) 280px,rgba(7,94,99,0) 672px,rgba(7,94,99,0) 1032px,rgba(5,71,75,.92) 1392px,var(--teal-deep) 1680px);}
 /* ---------- long texts ---------- */
 .cv .ttl.wrap{white-space:normal;text-wrap:balance;line-height:1.35;}
 .cv .ttl.wrap .bk{line-height:1.35;}
@@ -397,7 +406,7 @@ body{font-family:'Lahzeh',sans-serif;font-weight:500;background:#F6F2EC;color:va
 .top{flex:0 0 auto;background:var(--teal-dark);color:#fff;padding:calc(6px + env(safe-area-inset-top)) 14px 6px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .top h1{font-weight:900;font-size:16px;line-height:1.4;}
 .seg{display:flex;background:rgba(255,255,255,.18);border-radius:13px;padding:2px;}
-.seg button{border:0;background:transparent;color:#fff;font:700 14px/1 Lahzeh;padding:0 16px 2px;border-radius:11px;min-width:70px;min-height:44px;}
+.seg button{border:0;background:transparent;color:#fff;font:700 14px/1 Lahzeh;padding:0 13px 2px;border-radius:11px;min-width:58px;white-space:nowrap;min-height:44px;}
 .seg button.on{background:#fff;color:var(--teal-dark);}
 .stage{flex:0 0 auto;height:46vh;height:46dvh;padding:10px 14px;display:flex;align-items:center;justify-content:center;background:#dfe8e8;position:relative;transition:height .15s;}
 body.typing .stage{height:27vh;height:27dvh;}
@@ -447,8 +456,8 @@ body.typing .save{display:none;}
 </head>
 <body>
 <div class="top">
-  <h1>ساخت پست و استوری</h1>
-  <div class="seg" id="seg"><button type="button" data-f="post" class="on" aria-pressed="true">پست</button><button type="button" data-f="story" aria-pressed="false">استوری</button></div>
+  <h1>پیشتازان</h1>
+  <div class="seg" id="seg"><button type="button" data-f="post" class="on" aria-pressed="true">پست</button><button type="button" data-f="reel" aria-pressed="false">کاور ریلز</button><button type="button" data-f="story" aria-pressed="false">استوری</button></div>
 </div>
 <div class="stage" id="stage"><div class="smp" id="smp">نمونه</div><div class="pv" id="pv"></div></div>
 <div class="scroll" id="scroll">
@@ -534,7 +543,7 @@ const hlHTML=(h)=>`<div class="hl g-${hlTheme}"><div class="pat"></div><div clas
 
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let CUR='post';
-const img=d=>{ const t=CUR==='story'; const x=(t?d.sx:null)??d.x??50; d={...d,y:(t?d.sy:null)??d.y,z:(t?d.sz:null)??d.z}; return `<img src="${d.photo||ASSET.photo}" style="object-position:${x}% ${d.y}%;transform-origin:${x}% ${d.y}%;transform:scale(${d.z})" alt="">`; };
+const img=d=>{ const q=CUR==='story'?'s':CUR==='reel'?'r':'', x=d[q+'x']??d.x??50; d={...d,y:d[q+'y']??d.y,z:d[q+'z']??d.z}; return `<img src="${d.photo||ASSET.photo}" style="object-position:${x}% ${d.y}%;transform-origin:${x}% ${d.y}%;transform:scale(${d.z})" alt="">`; };
 const photo=d=>`<div class="ph">${img(d)}</div>`;
 const brand=wm=>`<div class="brand"><div class="badge"><img src="${ASSET.figPink}" alt=""></div><img class="wm" src="${wm}" alt=""></div>`;
 const title=(d,stack)=>`${d.lead?`<span class="lt">${esc(d.lead)}</span>${stack?'':' '}`:''}<span class="bk">${esc(d.title)}</span>`;
@@ -551,7 +560,7 @@ const YEAR=(()=>{ try{ const p=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{yea
 function labelColon(x){ for(let i=x.indexOf(':');i>0;i=x.indexOf(':',i+1)){ if(x.startsWith('//',i+1)) continue; if(/[0-9۰-۹]/.test(x[i-1])&&/[0-9۰-۹]/.test(x[i+1]||'')) continue; return i; } return -1; }
 
 function render(style,d,fmt){
-  CUR=fmt==='story'?'story':'post';
+  CUR=fmt==='story'||fmt==='reel'?fmt:'post';
   const S=esc(d.sub),K=esc(d.kicker),E=esc(d.extra), has=v=>String(v??'').trim()!=='', opt=(v,h)=>has(v)?h:'', SUB=opt(d.sub,`<div class="sub">${S}</div>`), st=fmt==='story'?' st':'';
   switch(style){
   case 1: return `<div class="cv s1${st}">
@@ -784,7 +793,7 @@ function alignHeader(cv){
   });
 }
 
-const state=STYLES.map(s=>{ const d={...s.d,...(PHOTOS[s.id]?{photo:PHOTOS[s.id],...PMAP[s.id][1]}:{})}; d.x??=50; d.sx??=d.x; d.sy??=d.y; d.sz??=d.z; return d; });
+const state=STYLES.map(s=>{ const d={...s.d,...(PHOTOS[s.id]?{photo:PHOTOS[s.id],...PMAP[s.id][1]}:{})}; d.x??=50; d.sx??=d.x; d.sy??=d.y; d.sz??=d.z; d.rx??=d.x; d.ry??=d.y; d.rz??=d.z; return d; });
 // very long texts: shrink the title until the text block stays clear of the photo (post: top limit, story: bottom limit)
 const LIM={post:{1:1014,2:1100,5:1052,7:940,8:660},story:{1:650,2:640,5:706,7:1094,8:868,11:1012,12:1112}};
 function keepOffPhoto(cv,style,fmt){
@@ -794,16 +803,18 @@ function keepOffPhoto(cv,style,fmt){
   let fs=parseFloat(t.style.fontSize); while(bad()&&fs>32){ fs-=2; t.style.fontSize=fs+'px'; rhythm(cv,style,fmt); }
 }
 function mountCover(host,style,d,scale,fmt){
-  host.innerHTML=render(style,d,fmt); const cv=host.firstElementChild;
-  if(scale!=null) cv.style.transform=`scale(${scale})`;
-  fitAll(cv); alignHeader(cv); rhythm(cv,style,fmt==='story'?'story':'post'); keepOffPhoto(cv,style,fmt==='story'?'story':'post'); return cv;
+  // Reel cover: 1080x1920 with the post design in the middle 1080x1440, the part the profile grid shows
+  const reel=fmt==='reel', html=render(style,d,fmt);
+  host.innerHTML=reel?`<div class="cv rl s${style}">${html}</div>`:html; const root=host.firstElementChild, cv=reel?root.firstElementChild:root;
+  if(scale!=null) root.style.transform=`scale(${scale})`;
+  fitAll(cv); alignHeader(cv); rhythm(cv,style,fmt==='story'?'story':'post'); keepOffPhoto(cv,style,fmt==='story'?'story':'post'); return root;
 }
 
 </script>
 <script>
 (function(){
 const FONTCSS=document.getElementById('lahzeh-css').textContent;
-const H={post:1440,story:1920}, MAXIT={11:4,12:3};
+const H={post:1440,story:1920,reel:1920}, MAXIT={11:4,12:3};
 const $=id=>document.getElementById(id);
 const LAB={lead:'خط کوچک بالای عنوان',title:'عنوان اصلی',sub:'توضیح زیر عنوان',kicker:'برچسب رنگی'};
 const ITEMS={11:'مرحله‌ها (هر خط یک مرحله، حداکثر ۴)',12:'ردیف‌ها (هر خط یک ردیف مثل «سایت: آدرس»، حداکثر ۳)'};
@@ -811,7 +822,7 @@ const NAMES=['نام و نام خانوادگی'];
 const keep=state.map(s=>({...s}));                    // the samples every template starts from
 let fmt='post', cur=1;
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const K=()=>fmt==='story'?{x:'sx',y:'sy',z:'sz'}:{x:'x',y:'y',z:'z'};
+const K=()=>{ const q={story:'s',reel:'r'}[fmt]||''; return {x:q+'x',y:q+'y',z:q+'z'}; };
 const isSample=i=>state[i].photo===keep[i].photo;
 
 /* ---------- keep the work: IndexedDB, only templates that were changed ---------- */
@@ -823,7 +834,7 @@ function touched(id){ dirty.add(id); clearTimeout(saveT); saveT=setTimeout(flush
 function saveView(){ viewDirty=true; clearTimeout(saveT); saveT=setTimeout(flushSave,350); }
 async function flushSave(){ clearTimeout(saveT); const ids=[...dirty]; dirty.clear();
   try{ for(const id of ids){ const d={...state[id-1]}; if(isSample(id-1)) delete d.photo; await store.set('t'+id,d); } if(viewDirty||ids.length){ viewDirty=false; await store.set('view',{cur,fmt}); } }catch(e){ console.warn('not saved',e); } }
-async function restore(){ try{ for(let id=1;id<=12;id++){ const d=await store.get('t'+id); if(d) state[id-1]={...keep[id-1],...d}; } const v=await store.get('view'); if(v&&STYLES[v.cur-1]&&H[v.fmt]){ cur=v.cur; fmt=v.fmt; } }catch(e){ console.warn('nothing restored',e); } }
+async function restore(){ try{ for(let id=1;id<=12;id++){ const d=await store.get('t'+id); if(d){ if(d.rx==null&&d.photo) Object.assign(d,{rx:d.x,ry:d.y,rz:d.z}); state[id-1]={...keep[id-1],...d}; } } const v=await store.get('view'); if(v&&STYLES[v.cur-1]&&H[v.fmt]){ cur=v.cur; fmt=v.fmt; } }catch(e){ console.warn('nothing restored',e); } }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushSave(); }); addEventListener('pagehide',flushSave);
 
 /* ---------- fields ---------- */
@@ -883,7 +894,7 @@ function loadPhoto(file){ return new Promise((ok,no)=>{ const u=URL.createObject
   im.onerror=()=>{ done(); no(new Error('img')); }; im.src=u; }); }
 const busy=(t)=>{ $('busy').textContent=t||''; $('busy').classList.toggle('show',!!t); };
 $('file').addEventListener('change',async e=>{ const f=e.target.files&&e.target.files[0], id=cur; if(!f) return; busy('در حال باز کردن عکس…');
-  try{ const url=await loadPhoto(f); Object.assign(state[id-1],{photo:url,x:50,y:50,z:1,sx:50,sy:50,sz:1}); touched(id); if(id===cur) drawPreview(); drawThumb(id); }
+  try{ const url=await loadPhoto(f); Object.assign(state[id-1],{photo:url,x:50,y:50,z:1,sx:50,sy:50,sz:1,rx:50,ry:50,rz:1}); touched(id); if(id===cur) drawPreview(); drawThumb(id); }
   catch(err){ alert('این عکس باز نشد. یک عکس دیگر انتخاب کنید.'); } busy(); e.target.value=''; });
 $('reset').addEventListener('click',async()=>{ if(!confirm('متن و عکس این قالب پاک شود و از اول شروع شود؟')) return; const id=cur; state[id-1]={...keep[id-1]}; dirty.delete(id); try{ await store.del('t'+id); }catch(e){} drawFields(); drawPreview(); drawThumb(id); });
 
@@ -901,8 +912,8 @@ $('save').addEventListener('click',async()=>{ runPend();
   if(isSample(cur-1)&&!confirm('عکس این قالب هنوز نمونه است و عکس مدرسه نیست. با همین ساخته شود؟')) return;
   if(NAMES.includes(String(state[cur-1].lead||'').trim())&&!confirm('نام هنوز نوشته نشده است. با همین ساخته شود؟')) return;
   busy('در حال ساخت عکس…'); await new Promise(r=>setTimeout(r,30)); flushSave();
-  try{ const blob=await buildPng(); out=new File([blob],`pishtazan-${fmt==='story'?'story':'post'}-${cur}.png`,{type:'image/png'}); const im=$('outimg'), old=im.src; im.src=URL.createObjectURL(out); if(old.startsWith('blob:')) URL.revokeObjectURL(old);
-    const s=canShare(out); $('share').style.display=(s||!IOS)?'':'none'; $('ovtxt').textContent=s?'دکمه‌ی «ذخیره یا ارسال» را بزنید. برای گالری «Save Image» و برای انتشار «Instagram» را انتخاب کنید.':IOS?HOLD:'دکمه‌ی «ذخیره یا ارسال» را بزنید.'; $('ov').classList.add('show'); $('close').focus(); }
+  try{ const blob=await buildPng(); out=new File([blob],`pishtazan-${fmt}-${cur}.png`,{type:'image/png'}); const im=$('outimg'), old=im.src; im.src=URL.createObjectURL(out); if(old.startsWith('blob:')) URL.revokeObjectURL(old);
+    const s=canShare(out); $('share').style.display=(s||!IOS)?'':'none'; $('ovtxt').textContent=(fmt==='post'?'این عکس برای پست است. برای ریلز، «کاور ریلز» را بسازید. ':'')+(s?'دکمه‌ی «ذخیره یا ارسال» را بزنید. برای گالری «Save Image» و برای انتشار «Instagram» را انتخاب کنید.':IOS?HOLD:'دکمه‌ی «ذخیره یا ارسال» را بزنید.'); $('ov').classList.add('show'); $('close').focus(); }
   catch(err){ console.error(err); alert('عکس ساخته نشد. یک بار دیگر امتحان کنید.'); } busy(); });
 $('close').addEventListener('click',()=>$('ov').classList.remove('show'));
 $('share').addEventListener('click',async()=>{ if(!out) return; if(canShare(out)){ try{ await navigator.share({files:[out]}); }catch(e){ if(e.name!=='AbortError') $('ovtxt').textContent=HOLD; } }
@@ -913,7 +924,7 @@ let seen=false; try{ seen=!!localStorage.getItem('hintx'); }catch(e){}
 const inApp=/Instagram|FBAN|FBAV|Telegram/i.test(navigator.userAgent);
 if(IOS&&!navigator.standalone&&(inApp||!seen)){ $('hinttxt').textContent=inApp?'برای ذخیره‌ی درست عکس، این صفحه را در Safari باز کنید.':'برای دسترسی سریع، در Safari دکمه‌ی اشتراک را بزنید و «Add to Home Screen» را انتخاب کنید.'; $('hint').classList.add('show'); }
 $('hintx').addEventListener('click',()=>{ $('hint').classList.remove('show'); try{ localStorage.setItem('hintx','1'); }catch(e){} });
-if('serviceWorker' in navigator&&isSecureContext) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&isSecureContext){ const had=!!navigator.serviceWorker.controller; let used=false; addEventListener('pointerdown',()=>used=true,{once:true,capture:true}); navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had&&!used) location.reload(); }); navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 Promise.all([restore(),...['200','300','500','600','700','800','900'].map(w=>document.fonts.load(w+' 40px Lahzeh','پیشتازان').catch(()=>0))]).then(()=>document.fonts.ready).then(()=>{ syncSeg(); drawFields(); drawPreview(); drawThumbs(); $('tpls').children[cur-1].scrollIntoView({inline:'center',block:'nearest'}); window.__ready=true; });
 })();
 </script>
